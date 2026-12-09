@@ -514,7 +514,8 @@ footer span{color:var(--gold)}
       <p style="margin-top:18px;color:#e8c477">STATUS: PERMANENT VIP SISTER</p>
     </div>
     <p style="margin-top:15px">Yeh website sirf masti aur smiles ke liye hai. Hamesha khush raho! ❤️</p>
-    <button class="btn" onclick="restart()">PLAY AGAIN ↻</button>
+    <button class="btn" onclick="restart()">PLAY AGAIN royalScore = 0;
+document.getElementById("royalPoints").innerText = "0";↻</button>
   </div>
 </section>
 
@@ -895,6 +896,109 @@ function createParticles(){
 }
 
 createParticles();
+// ===== ROYAL SISTER ZONE LEVEL 2 =====
+
+let royalScore = 0;
+
+function addRoyalPoints(points){
+  royalScore += points;
+  document.getElementById("royalPoints").innerText = royalScore;
+}
+
+function loveMeter(){
+  const result = document.getElementById("loveResult");
+  result.style.display = "block";
+
+  const messages = {
+    Usha:"Usha ❤️ Bhai ka pyaar: INFINITY! Aapki complaints bhi lifetime free hain! 😂",
+    Maya:"Maya ❤️ Bhai ka pyaar: INFINITY! Lekin aapki shararatein thodi kam honi chahiye! 😂"
+  };
+
+  result.innerText = messages[selectedPerson];
+  addRoyalPoints(10);
+  confetti();
+}
+
+function sisterBattle(){
+  const result = document.getElementById("battleResult");
+  result.style.display = "block";
+
+  const winner = Math.random() < 0.5 ? "USHA" : "MAYA";
+
+  result.innerHTML =
+  "⚔️ ROYAL BATTLE RESULT<br><br>" +
+  "<h2 class='gold'>" + winner + " WINS! 👑</h2>" +
+  "Aaj ki royal champion mil gayi! 😂";
+
+  addRoyalPoints(20);
+  confetti();
+}
+
+function truthDare(){
+  const truths = [
+    "Ghar mein sabse zyada shararat kaun karta hai?",
+    "Bhai ki sabse funny habit kya hai?",
+    "Kabhi bina wajah gussa kiya hai?",
+    "Aapki sabse funny secret habit kya hai?"
+  ];
+
+  const dares = [
+    "30 seconds tak bina hase raho!",
+    "Bhai ki acting karke dikhao!",
+    "Ek funny dance karo!",
+    "Apni royal queen wali entry do!"
+  ];
+
+  const isTruth = Math.random() < 0.5;
+  const item = isTruth ? truths : dares;
+
+  const result = document.getElementById("truthResult");
+  result.style.display = "block";
+
+  result.innerHTML =
+    "<h3 class='gold'>" +
+    (isTruth ? "🤫 TRUTH" : "🔥 DARE") +
+    "</h3><br>" +
+    item[Math.floor(Math.random()*item.length)];
+
+  addRoyalPoints(5);
+}
+
+function sisterChallenge(){
+  const challenges = [
+    "Bina hase 30 seconds complete karo!",
+    "Bhai ki 3 achhi qualities batao!",
+    "Apna best Bollywood dialogue bolo!",
+    "10 seconds mein 5 fruits ke naam batao!",
+    "Royal queen ki tarah walk karo!",
+    "Ek funny selfie pose banao!"
+  ];
+
+  const result = document.getElementById("challengeResult");
+  result.style.display = "block";
+
+  result.innerText =
+    "🎤 YOUR CHALLENGE:\n\n" +
+    challenges[Math.floor(Math.random()*challenges.length)];
+
+  addRoyalPoints(10);
+}
+
+function brotherMessage(){
+  const result = document.getElementById("brotherResult");
+  result.style.display = "block";
+
+  const messages = {
+    Usha:
+    "Dear Usha ❤️\n\nMain tumhara bhai Kiran hoon. Hamari nok-jhok aur masti hamesha chalti rahe. Tum hamesha khush raho, life mein bahut aage badho. Tumhari smile mere liye bahut special hai.\n\nTumhara bhai – Kiran Jadhav 👑",
+
+    Maya:
+    "Dear Maya ❤️\n\nMain tumhara bhai Kiran hoon. Tumhari shararatein aur masti kabhi khatam nahi honi chahiye. Hamesha haste raho, khush raho aur apne sapne poore karo.\n\nTumhara bhai – Kiran Jadhav 👑"
+  };
+
+  result.innerText = messages[selectedPerson];
+  confetti();
+}
 </script>
 </body>
 </html>

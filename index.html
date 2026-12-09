@@ -1,0 +1,900 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Usha & Maya | Royal Sister Zone</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+:root{
+  --pink:#ff4f9a;
+  --gold:#e8c477;
+  --black:#09070d;
+  --card:#17111d;
+  --white:#fff4fa;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  font-family:Poppins,sans-serif;
+  background:var(--black);
+  color:var(--white);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+body:before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background:
+  radial-gradient(circle at 15% 15%,#8d174b33,transparent 35%),
+  radial-gradient(circle at 85% 75%,#b88b3430,transparent 35%);
+  z-index:-2;
+}
+
+#particles{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  overflow:hidden;
+  z-index:-1;
+}
+
+.particle{
+  position:absolute;
+  bottom:-30px;
+  color:#ff83bd;
+  animation:floatUp linear infinite;
+  opacity:.6;
+}
+
+@keyframes floatUp{
+  to{transform:translateY(-110vh) rotate(360deg);opacity:0}
+}
+
+header{
+  text-align:center;
+  padding:25px 15px 10px;
+}
+
+.logo{
+  font-size:12px;
+  letter-spacing:5px;
+  color:var(--gold);
+  font-weight:600;
+}
+
+h1,h2{
+  font-family:"Playfair Display",serif;
+}
+
+.hero-title{
+  font-size:clamp(35px,8vw,65px);
+  line-height:1.1;
+  margin:20px 0 12px;
+  background:linear-gradient(90deg,#fff,#ff70b1,#e8c477);
+  -webkit-background-clip:text;
+  color:transparent;
+}
+
+.subtitle{
+  color:#c9b7c5;
+  font-size:13px;
+  line-height:1.8;
+}
+
+.container{
+  width:min(92%,650px);
+  margin:25px auto 50px;
+}
+
+.screen{
+  display:none;
+  animation:appear .6s ease;
+}
+
+.screen.active{display:block}
+
+@keyframes appear{
+  from{opacity:0;transform:translateY(20px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+.panel{
+  background:linear-gradient(145deg,#211522,#100d15);
+  border:1px solid #d69cbd42;
+  border-radius:25px;
+  padding:27px 20px;
+  box-shadow:0 15px 60px #0008,0 0 30px #ff4f9a0c;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+
+.panel:before{
+  content:"";
+  position:absolute;
+  width:180px;
+  height:180px;
+  border-radius:50%;
+  background:#ff4f9a0c;
+  filter:blur(30px);
+  top:-90px;
+  right:-70px;
+}
+
+h2{
+  font-size:30px;
+  color:#ffe4f1;
+  margin-bottom:12px;
+}
+
+p{
+  color:#d5c5d1;
+  font-size:14px;
+  line-height:1.9;
+}
+
+.gold{color:var(--gold)}
+.pink{color:#ff80b9}
+
+.btn{
+  display:inline-block;
+  border:0;
+  border-radius:50px;
+  padding:14px 24px;
+  margin:10px 5px 0;
+  background:linear-gradient(110deg,#ff4f9a,#b72c70);
+  color:white;
+  font-family:Poppins;
+  font-size:13px;
+  font-weight:700;
+  cursor:pointer;
+  box-shadow:0 7px 25px #ff4f9a35;
+  transition:.3s;
+}
+
+.btn:hover{
+  transform:translateY(-3px) scale(1.03);
+  box-shadow:0 10px 30px #ff4f9a65;
+}
+
+.btn.goldbtn{
+  background:linear-gradient(110deg,#f1d18b,#a77930);
+  color:#1b1010;
+}
+
+.choice{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px;
+  margin-top:25px;
+}
+
+.choice button{
+  min-height:130px;
+  border:1px solid #e8c47766;
+  background:linear-gradient(145deg,#291526,#130e17);
+  border-radius:20px;
+  color:white;
+  font-size:20px;
+  font-family:"Playfair Display";
+  cursor:pointer;
+  transition:.3s;
+}
+
+.choice button:hover{
+  transform:translateY(-6px);
+  border-color:var(--pink);
+  box-shadow:0 0 30px #ff4f9a35;
+}
+
+.choice span{
+  display:block;
+  font-family:Poppins;
+  font-size:11px;
+  color:var(--gold);
+  margin-top:10px;
+}
+
+.progress{
+  height:7px;
+  background:#ffffff15;
+  border-radius:20px;
+  margin:20px 0;
+  overflow:hidden;
+}
+
+.progressbar{
+  height:100%;
+  width:0;
+  background:linear-gradient(90deg,#ff4f9a,#e8c477);
+  transition:.4s;
+}
+
+.option{
+  display:block;
+  width:100%;
+  padding:13px;
+  margin:10px 0;
+  background:#ffffff09;
+  color:white;
+  border:1px solid #ffffff20;
+  border-radius:13px;
+  font-family:Poppins;
+  cursor:pointer;
+  text-align:left;
+}
+
+.option:hover{
+  border-color:var(--pink);
+  background:#ff4f9a19;
+}
+
+.result-box{
+  border:1px solid #e8c47755;
+  border-radius:18px;
+  padding:20px;
+  margin-top:18px;
+  background:#e8c4770a;
+}
+
+.big-emoji{
+  font-size:65px;
+  margin:15px;
+  display:block;
+  animation:bounce 2s infinite;
+}
+
+@keyframes bounce{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-12px)}
+}
+
+.gift{
+  font-size:90px;
+  display:block;
+  cursor:pointer;
+  animation:giftGlow 1.5s infinite alternate;
+}
+
+@keyframes giftGlow{
+  from{filter:drop-shadow(0 0 5px #ff4f9a)}
+  to{filter:drop-shadow(0 0 25px #e8c477)}
+}
+
+.card{
+  background:#ffffff08;
+  border:1px solid #ffffff18;
+  padding:17px;
+  border-radius:17px;
+  margin:12px 0;
+  text-align:left;
+}
+
+.card h3{
+  color:var(--gold);
+  font-size:15px;
+  margin-bottom:7px;
+}
+
+.card p{font-size:13px}
+
+input,textarea{
+  width:100%;
+  background:#ffffff0c;
+  border:1px solid #e8c47755;
+  color:white;
+  border-radius:12px;
+  padding:14px;
+  margin:12px 0;
+  font-family:Poppins;
+  outline:none;
+}
+
+footer{
+  text-align:center;
+  padding:25px 10px;
+  color:#a995a5;
+  font-size:11px;
+  letter-spacing:2px;
+}
+
+footer span{color:var(--gold)}
+
+#toast{
+  position:fixed;
+  bottom:20px;
+  left:50%;
+  transform:translateX(-50%);
+  background:#251321;
+  border:1px solid var(--gold);
+  padding:12px 20px;
+  border-radius:30px;
+  font-size:12px;
+  display:none;
+  z-index:10;
+}
+
+@media(max-width:420px){
+  .panel{padding:23px 15px}
+  .choice button{min-height:115px}
+}
+</style>
+</head>
+
+<body>
+<div id="particles"></div>
+<div id="toast"></div>
+
+<header>
+  <div class="logo">THE ROYAL SISTER EXPERIENCE</div>
+  <h1 class="hero-title">Sister Zone ✨</h1>
+  <p class="subtitle">A little comedy, a little drama<br>and unlimited sister wali masti!</p>
+</header>
+
+<main class="container">
+
+<section class="screen active" id="welcome">
+  <div class="panel">
+    <span class="big-emoji">👑</span>
+    <h2>Welcome to the Royal Zone</h2>
+    <p>Yeh koi normal website nahi hai.<br>Yahan entry sirf special sisters ko milti hai.</p>
+    <p class="gold" style="margin-top:15px">Warning: Hasi control karna mushkil ho sakta hai!</p>
+    <button class="btn goldbtn" onclick="go('identity')">ENTER THE ROYAL ZONE →</button>
+  </div>
+</section>
+
+<section class="screen" id="identity">
+  <div class="panel">
+    <h2>Ek important sawaal...</h2>
+    <p>Madam, aap kaun hain?</p>
+    <div class="choice">
+      <button onclick="selectPerson('Usha')">🌸 USHA<span>Royal Drama Queen</span></button>
+      <button onclick="selectPerson('Maya')">💎 MAYA<span>Official Trouble Maker</span></button>
+    </div>
+  </div>
+</section>
+
+<section class="screen" id="quiz">
+  <div class="panel">
+    <div class="logo" id="quizName">ROYAL TEST</div>
+    <h2 id="questionTitle">Personality Test</h2>
+    <div class="progress"><div class="progressbar" id="progressbar"></div></div>
+    <p id="questionText"></p>
+    <div id="options"></div>
+  </div>
+</section>
+
+<section class="screen" id="result">
+  <div class="panel">
+    <span class="big-emoji">🏆</span>
+    <h2>Royal Report</h2>
+    <div class="result-box">
+      <h2 id="resultName" class="gold"></h2>
+      <p id="resultText"></p>
+    </div>
+    <button class="btn" onclick="go('gift')">OPEN YOUR GIFT 🎁</button>
+  </div>
+</section>
+
+<section class="screen" id="gift">
+  <div class="panel">
+    <h2>Special Surprise</h2>
+    <p>Ek royal gift aapke liye...</p>
+    <span class="gift" onclick="openGift()">🎁</span>
+    <p class="gold">Gift box par tap karo!</p>
+    <div id="giftMessage" class="result-box" style="display:none">
+      <h2>Surprise! 💖</h2>
+      <p id="giftText"></p>
+    </div>
+    <button class="btn" onclick="go('scanner')">NEXT →</button>
+  </div>
+</section>
+
+<section class="screen" id="scanner">
+  <div class="panel">
+    <span class="big-emoji">🔮</span>
+    <h2>Royal Personality Scanner</h2>
+    <p>System aapki personality scan kar raha hai...</p>
+    <div class="progress"><div class="progressbar" id="scanbar"></div></div>
+    <h2 id="scanStatus" class="pink">Waiting...</h2>
+    <button class="btn" onclick="scanPerson()">START SCANNER</button>
+    <div id="scanResult" class="result-box" style="display:none"></div>
+    <button class="btn goldbtn" onclick="go('secret')">SECRET ROOM →</button>
+  </div>
+</section>
+
+<section class="screen" id="secret">
+  <div class="panel">
+    <span class="big-emoji">🔐</span>
+    <h2>Secret Sister Room</h2>
+    <p>Secret password enter karo.</p>
+    <input id="password" type="password" placeholder="Enter secret password">
+    <button class="btn" onclick="unlockSecret()">UNLOCK</button>
+    <div id="secretResult" class="result-box" style="display:none"></div>
+    <button class="btn goldbtn" onclick="go('treasure')">NEXT →</button>
+  </div>
+</section>
+
+<section class="screen" id="treasure">
+  <div class="panel">
+    <span class="big-emoji">💰</span>
+    <h2>Royal Treasure</h2>
+    <p>Tap karke apni kismat check karo.</p>
+    <button class="btn goldbtn" onclick="treasure()">OPEN TREASURE</button>
+    <div id="treasureResult" class="result-box" style="display:none"></div>
+    <button class="btn" onclick="go('roast')">NEXT →</button>
+  </div>
+</section>
+
+<section class="screen" id="roast">
+  <div class="panel">
+    <span class="big-emoji">😂</span>
+    <h2>Friendly Roast Department</h2>
+    <p>Thoda mazaak toh banta hai!</p>
+    <button class="btn" onclick="roast()">ROAST ME 🔥</button>
+    <div id="roastResult" class="result-box" style="display:none"></div>
+    <button class="btn goldbtn" onclick="go('letter')">NEXT →</button>
+  </div>
+</section>
+
+<section class="screen" id="letter">
+  <div class="panel">
+    <span class="big-emoji">💌</span>
+    <h2>Royal Mystery Letter</h2>
+    <p>Ek chhota sa family surprise.</p>
+    <button class="btn goldbtn" onclick="openLetter()">OPEN LETTER</button>
+    <div id="letterResult" class="result-box" style="display:none"></div>
+    <button class="btn" onclick="go('faceoff')">NEXT →</button>
+  </div>
+</section>
+
+<section class="screen" id="faceoff">
+  <div class="panel">
+    <span class="big-emoji">⚔️</span>
+    <h2>Royal Sister Face-Off</h2>
+    <p>Aaj ka royal winner kaun hoga?</p>
+    <button class="btn" onclick="faceoff()">SPIN THE RESULT</button>
+    <div id="faceoffResult" class="result-box" style="display:none"></div>
+    <button class="btn goldbtn" onclick="go('memory')">NEXT →</button>
+  </div>
+</section>
+
+<section class="screen" id="memory">
+  <div class="panel">
+    <span class="big-emoji">📸</span>
+    <h2>Memory Wall</h2>
+    <p>Photos nahi, lekin yaadein aur masti full!</p>
+    <div class="card">
+      <h3>🌸 The Smile Moment</h3>
+      <p>Jab aap hasta ho toh ghar ka mahaul hi alag ho jata hai.</p>
+    </div>
+    <div class="card">
+      <h3>😂 The Drama Moment</h3>
+      <p>Chhoti si baat aur full Bollywood reaction!</p>
+    </div>
+    <div class="card">
+      <h3>👑 The Royal Moment</h3>
+      <p>Ghar ki VIP entry aur attitude unlimited.</p>
+    </div>
+    <div class="card">
+      <h3>💖 Family Moment</h3>
+      <p>Masti hoti rahe, nok-jhok hoti rahe, family hamesha special rahe.</p>
+    </div>
+    <button class="btn goldbtn" onclick="go('court')">NEXT →</button>
+  </div>
+</section>
+
+<section class="screen" id="court">
+  <div class="panel">
+    <span class="big-emoji">⚖️</span>
+    <h2>Royal Complaint Court</h2>
+    <p>Aapko koi complaint karni hai?</p>
+    <textarea id="complaint" rows="4" placeholder="Apni complaint yahan likho..."></textarea>
+    <button class="btn" onclick="submitComplaint()">SUBMIT COMPLAINT</button>
+    <div id="complaintResult" class="result-box" style="display:none"></div>
+    <button class="btn goldbtn" onclick="go('final')">FINAL SURPRISE →</button>
+  </div>
+</section>
+
+<section class="screen" id="final">
+  <div class="panel">
+    <span class="big-emoji">👑</span>
+    <div class="logo">OFFICIAL ROYAL CERTIFICATE</div>
+    <h2>Certificate of Awesomeness</h2>
+    <div class="result-box">
+      <h2 id="certificateName" class="gold"></h2>
+      <p id="certificateText"></p>
+      <p style="margin-top:18px;color:#e8c477">STATUS: PERMANENT VIP SISTER</p>
+    </div>
+    <p style="margin-top:15px">Yeh website sirf masti aur smiles ke liye hai. Hamesha khush raho! ❤️</p>
+    <button class="btn" onclick="restart()">PLAY AGAIN ↻</button>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  A LITTLE FAMILY LOVE • A LOT OF FUN
+  <br><br>
+  <span>MADE IN KIRUUU ✨</span>
+<div style="text-align:center;padding:20px;">
+  <p style="color:#e8c477;margin-bottom:12px;">
+<div class="kiruuu-profile">
+  <div class="kiruuu-glow"></div>
+
+  <div class="kiruuu-top">THE BROTHER BEHIND THIS SURPRISE</div>
+
+  <div class="kiruuu-avatar">KJ</div>
+
+  <h2>KIRAN JADHAV</h2>
+  <p class="kiruuu-tag">BROTHER OF USHA & MAYA ❤️</p>
+
+  <div class="kiruuu-line"></div>
+
+  <p class="kiruuu-bio">
+    Thodi masti, thoda pyaar aur sisters ke liye ek special surprise.
+  </p>
+
+  <a href="https://www.instagram.com/kiiiiiruuuuuu/"
+     target="_blank"
+     rel="noopener"
+     class="kiruuu-instagram">
+     <span>◎</span> FOLLOW @KIIIIIRUUUUUU
+  </a>
+
+  <div class="kiruuu-made">MADE IN KIRUUU ✨</div>
+</div>
+
+<style>
+.kiruuu-profile{
+  position:relative;
+  overflow:hidden;
+  text-align:center;
+  padding:32px 20px;
+  margin:25px auto;
+  border-radius:25px;
+  border:1px solid #e8c47766;
+  background:linear-gradient(145deg,#281323,#100b14);
+  box-shadow:0 0 35px #ff4f9a20;
+}
+
+.kiruuu-glow{
+  position:absolute;
+  width:180px;
+  height:180px;
+  background:#ff4f9a35;
+  filter:blur(65px);
+  top:-90px;
+  left:50%;
+  transform:translateX(-50%);
+  animation:kiruuuGlow 3s infinite alternate;
+}
+
+@keyframes kiruuuGlow{
+  from{opacity:.4;transform:translateX(-50%) scale(.8)}
+  to{opacity:1;transform:translateX(-50%) scale(1.3)}
+}
+
+.kiruuu-top{
+  position:relative;
+  color:#e8c477;
+  font-size:9px;
+  letter-spacing:3px;
+}
+
+.kiruuu-avatar{
+  position:relative;
+  width:95px;
+  height:95px;
+  margin:25px auto 15px;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  font-size:29px;
+  font-weight:800;
+  color:white;
+  background:linear-gradient(135deg,#ff4f9a,#9e397b,#e8c477);
+  border:3px solid #f4d69b;
+  box-shadow:0 0 25px #ff4f9a70;
+  animation:avatarPulse 2s infinite alternate;
+}
+
+@keyframes avatarPulse{
+  to{box-shadow:0 0 35px #ff4f9a,0 0 55px #e8c47755}
+}
+
+.kiruuu-profile h2{
+  position:relative;
+  color:#fff0f7;
+  font-size:25px;
+  margin:10px 0;
+}
+
+.kiruuu-tag{
+  position:relative;
+  color:#e8c477;
+  font-size:10px;
+  letter-spacing:2px;
+}
+
+.kiruuu-line{
+  width:70px;
+  height:2px;
+  margin:20px auto;
+  background:linear-gradient(90deg,transparent,#e8c477,transparent);
+}
+
+.kiruuu-bio{
+  position:relative;
+  font-size:12px;
+  line-height:1.8;
+  color:#d9c5d3;
+  max-width:300px;
+  margin:auto;
+}
+
+.kiruuu-instagram{
+  position:relative;
+  display:inline-block;
+  margin:23px 0 15px;
+  padding:13px 22px;
+  border-radius:40px;
+  background:linear-gradient(110deg,#ff4f9a,#9d42a8,#e8c477);
+  color:white;
+  text-decoration:none;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:1px;
+  box-shadow:0 0 25px #ff4f9a45;
+  transition:.3s;
+}
+
+.kiruuu-instagram:hover{
+  transform:scale(1.07);
+  box-shadow:0 0 35px #ff4f9a90;
+}
+
+.kiruuu-instagram span{
+  font-size:17px;
+  vertical-align:middle;
+  margin-right:5px;
+}
+
+.kiruuu-made{
+  position:relative;
+  color:#e8c477;
+  font-size:10px;
+  letter-spacing:4px;
+  margin-top:8px;
+}
+</style>
+</footer>
+
+<script>
+let selectedPerson="";
+let questionIndex=0;
+let score=0;
+
+const questions=[
+  {
+    q:"Aapka favourite kaam kya hai?",
+    a:["Sabko order dena 👑","Masti karna 😂","Phone chalana 📱","Sabko pareshan karna 😈"]
+  },
+  {
+    q:"Agar ghar mein aapki baat na sune toh?",
+    a:["Full drama 🎭","Silent treatment 😎","Gussa mode 🔥","Phir se samjhaungi 😇"]
+  },
+  {
+    q:"Aapko ek royal title mile toh?",
+    a:["Queen of Drama 👑","Queen of Attitude 💅","Queen of Masti 😂","Queen of Sleep 😴"]
+  },
+  {
+    q:"Aapki secret superpower kya hai?",
+    a:["Sabko hara dena","Bina bole sab samajhna","Sabko hasana","Har baat mein jeetna"]
+  }
+];
+
+const messages={
+ Usha:{
+  result:"Usha ji! Aap officially Royal Drama Queen ho. Aapke bina ghar ka entertainment department band ho jayega! 😂👑",
+  gift:"Usha ke liye special gift: Unlimited happiness, zero tension aur lifetime VIP treatment! 💖",
+  scan:"Scanner report: 40% attitude, 35% drama, 25% cuteness. Royal combination detected!",
+  secret:"Usha ji, aapka secret record mil gaya. Aap ghar ki VIP ho, lekin kabhi-kabhi overacting bhi karti ho! 😂",
+  roast:"Usha ji ka attitude itna royal hai ki Google bhi search karne se pehle permission leta hai! 😂",
+  letter:"Dear Usha, aapki masti aur smile hamesha bani rahe. Kabhi-kabhi nok-jhok hoti hai, lekin family mein aapki jagah special hai. ❤️",
+  final:"Usha ji, aapka Royal Sister Certificate ready hai. Hamesha haste raho aur khush raho! 💖"
+ },
+ Maya:{
+  result:"Maya ji! Aap officially Trouble Maker Queen ho. Aapke bina ghar mein shanti zyada ho jayegi, aur woh allowed nahi hai! 😂💎",
+  gift:"Maya ke liye special gift: Unlimited smiles, extra chocolates aur lifetime VIP treatment! 💖",
+  scan:"Scanner report: 50% masti, 30% shaitani, 20% cuteness. Trouble detected!",
+  secret:"Maya ji, secret file ke mutabik aap innocent banne mein expert ho. Lekin system ko sab pata hai! 😂",
+  roast:"Maya ka innocent face dekhkar lagta hai kuch nahi kiya... lekin investigation abhi baaki hai! 😂",
+  letter:"Dear Maya, aapki smile aur masti hamesha bani rahe. Ghar mein aapki nok-jhok bhi special hai. Hamesha khush raho! ❤️",
+  final:"Maya ji, aapka Royal Sister Certificate ready hai. Masti kabhi band mat karna! 💖"
+ }
+};
+
+function go(id){
+ document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function selectPerson(name){
+ selectedPerson=name;
+ questionIndex=0;
+ score=0;
+ document.getElementById("quizName").innerText="ROYAL TEST • "+name.toUpperCase();
+ go("quiz");
+ showQuestion();
+}
+
+function showQuestion(){
+ const q=questions[questionIndex];
+ document.getElementById("questionTitle").innerText="Question "+(questionIndex+1)+" / "+questions.length;
+ document.getElementById("questionText").innerText=q.q;
+ document.getElementById("progressbar").style.width=(questionIndex/questions.length*100)+"%";
+ const options=document.getElementById("options");
+ options.innerHTML="";
+ q.a.forEach((answer,i)=>{
+  const b=document.createElement("button");
+  b.className="option";
+  b.innerText=answer;
+  b.onclick=()=>answerQuestion(i);
+  options.appendChild(b);
+ });
+}
+
+function answerQuestion(i){
+ score+=i+1;
+ questionIndex++;
+ if(questionIndex<questions.length){
+  showQuestion();
+ }else{
+  document.getElementById("progressbar").style.width="100%";
+  document.getElementById("resultName").innerText=selectedPerson+" 👑";
+  document.getElementById("resultText").innerText=messages[selectedPerson].result;
+  go("result");
+ }
+}
+
+function openGift(){
+ document.getElementById("giftMessage").style.display="block";
+ document.getElementById("giftText").innerText=messages[selectedPerson].gift;
+ confetti();
+}
+
+function scanPerson(){
+ const bar=document.getElementById("scanbar");
+ const status=document.getElementById("scanStatus");
+ const result=document.getElementById("scanResult");
+ bar.style.width="0";
+ result.style.display="none";
+ status.innerText="Scanning...";
+ let n=0;
+ const timer=setInterval(()=>{
+  n+=10;
+  bar.style.width=n+"%";
+  if(n>=100){
+   clearInterval(timer);
+   status.innerText="SCAN COMPLETE!";
+   result.style.display="block";
+   result.innerText=messages[selectedPerson].scan;
+  }
+ },150);
+}
+
+function unlockSecret(){
+ const pass=document.getElementById("password").value;
+ const result=document.getElementById("secretResult");
+ result.style.display="block";
+ if(pass.toLowerCase()==="kiruuu"){
+  result.innerText=messages[selectedPerson].secret;
+ }else{
+  result.innerText="Wrong password! Secret agent, dobara try karo. Hint: kiruuu 😉";
+ }
+}
+
+function treasure(){
+ const items=[
+  "🏆 Congratulations! Aapko lifetime royal status mila!",
+  "💎 Aapko 1000 points of happiness mile!",
+  "🍫 Chocolate ka imaginary treasure aapka hua!",
+  "👑 Aaj ke liye ghar ki Maharani aap hain!"
+ ];
+ const result=document.getElementById("treasureResult");
+ result.style.display="block";
+ result.innerText=items[Math.floor(Math.random()*items.length)];
+ confetti();
+}
+
+function roast(){
+ const result=document.getElementById("roastResult");
+ result.style.display="block";
+ result.innerText=messages[selectedPerson].roast;
+}
+
+function openLetter(){
+ const result=document.getElementById("letterResult");
+ result.style.display="block";
+ result.innerText=messages[selectedPerson].letter;
+}
+
+function faceoff(){
+ const result=document.getElementById("faceoffResult");
+ result.style.display="block";
+ const winner=Math.random()<.5?"Usha":"Maya";
+ result.innerHTML="🥁 Drumroll please...<br><br><h2 class='gold'>"+winner+" WINS! 👑</h2><br>Baaki sister ko next round mein chance milega. 😂";
+ confetti();
+}
+
+function submitComplaint(){
+ const complaint=document.getElementById("complaint").value.trim();
+ const result=document.getElementById("complaintResult");
+ result.style.display="block";
+ if(!complaint){
+  result.innerText="Pehle apni complaint toh likho madam! 😂";
+ }else{
+  result.innerText="Complaint successfully received! Royal Court ka decision: Dono taraf se thodi masti aur thoda pyaar zaroori hai. 😂❤️";
+  document.getElementById("complaint").value="";
+ }
+}
+
+function restart(){
+ selectedPerson="";
+ questionIndex=0;
+ score=0;
+ document.getElementById("password").value="";
+ document.getElementById("complaint").value="";
+ document.querySelectorAll("input,textarea").forEach(e=>e.value="");
+ document.querySelectorAll(".result-box").forEach(e=>e.style.display="none");
+ document.getElementById("scanbar").style.width="0";
+ go("welcome");
+}
+
+function confetti(){
+ for(let i=0;i<35;i++){
+  const el=document.createElement("div");
+  el.innerText=["✨","💖","🌸","⭐","👑"][Math.floor(Math.random()*5)];
+  el.style.position="fixed";
+  el.style.left=Math.random()*100+"vw";
+  el.style.top="-20px";
+  el.style.fontSize=(15+Math.random()*18)+"px";
+  el.style.zIndex="99";
+  el.style.pointerEvents="none";
+  document.body.appendChild(el);
+  const duration=1500+Math.random()*1800;
+  el.animate([
+   {transform:"translateY(0) rotate(0deg)",opacity:1},
+   {transform:"translateY(110vh) rotate(500deg)",opacity:0}
+  ],{duration:duration});
+  setTimeout(()=>el.remove(),duration);
+ }
+}
+
+function createParticles(){
+ const box=document.getElementById("particles");
+ for(let i=0;i<25;i++){
+  const p=document.createElement("div");
+  p.className="particle";
+  p.innerText=["✦","♡","✧","·"][Math.floor(Math.random()*4)];
+  p.style.left=Math.random()*100+"%";
+  p.style.animationDuration=(8+Math.random()*15)+"s";
+  p.style.animationDelay=(-Math.random()*15)+"s";
+  p.style.fontSize=(12+Math.random()*20)+"px";
+  box.appendChild(p);
+ }
+}
+
+createParticles();
+</script>
+</body>
+</html>
